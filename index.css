@@ -703,7 +703,7 @@ footer {
     }
 
     .image3::before {
-        content: "";
+        content: "dd";
         position: fixed;
         /* 사진을 화면에 고정 */
         inset: 0;
