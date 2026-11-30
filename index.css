@@ -1,0 +1,1164 @@
+html,
+body,
+a,
+button {
+    cursor: none;
+    /* 기본 커서 숨김 */
+}
+
+html,
+body {
+    scrollbar-width: none;
+    overflow-x: clip;
+}
+
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    /* 원의 중심이 마우스 위치에 오게 */
+    border-radius: 50%;
+    background: white;
+    mix-blend-mode: difference;
+    /* 흰 배경에선 검정, 검은 배경에선 흰색으로 자동 반전 */
+    pointer-events: none;
+    /* 원이 클릭을 막지 않게 */
+    z-index: 9999;
+}
+
+/* 터치 기기(태블릿, 모바일)에선 숨김 */
+@media (hover: none) {
+    .cursor {
+        display: none;
+    }
+
+    html,
+    body,
+    a,
+    button {
+        cursor: auto;
+    }
+}
+
+body {
+
+    margin: 0px;
+
+    background-color: #F9F8F8;
+}
+
+
+button {
+    all: unset;
+}
+
+.bg-track {
+    position: absolute;
+    /* 섹션 흐름과 별개로 페이지 맨 위부터 깔림 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 250vh;
+    /* 이 길이만큼 스크롤하는 동안 고정 → 끝나면 올라감 */
+    z-index: -1;
+    /* 섹션 뒤로 */
+}
+
+.bg-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: url("images/1.png") center top / cover no-repeat;
+}
+
+header,
+.section01,
+.section03,
+.section04,
+.section05,
+footer {
+    background-color: #F9F8F8;
+
+}
+
+a {
+    font-size: 18px;
+
+
+}
+
+header nav a {
+    position: relative;
+
+
+}
+
+header nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    /* 글자와 밑줄 사이 간격 */
+    width: 100%;
+    height: 1.5px;
+    /* 밑줄 두께 */
+    background: currentColor;
+    /* 글자색과 같게 */
+    transform: scaleX(0);
+    /* 평소엔 숨김 */
+    transform-origin: left;
+    /* 왼쪽에서 시작 */
+    transition: transform 0.3s ease;
+}
+
+header nav a:hover::after,
+.ad:hover::after {
+    transform: scaleX(1);
+}
+
+/* 호버 시 펼쳐짐 */
+
+.logo {
+    width: 24px;
+    height: 24px;
+    background-color: black;
+    border-radius: 50px;
+}
+
+
+header nav {
+    display: flex;
+    gap: 30px;
+    position: absolute;
+    right: 30px;
+
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    height: 70px;
+    padding: 0 30px;
+}
+
+.progress {
+    position: absolute;
+    /* header가 fixed라서 header 기준으로 배치됨 */
+    top: 100%;
+    /* 헤더 바로 아래 */
+    left: 0;
+    width: 100%;
+    height: 2px;
+    /* 실린더 두께 */
+    background: rgba(0, 0, 0, 0.1);
+
+
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: black;
+    border-radius: 999px;
+}
+
+.section01 {
+
+    overflow: hidden;
+
+}
+
+.subheadline {
+    font-family: "STHeiti Light";
+    font-weight: 300;
+    font-size: 40px;
+    padding: 230px 0 0 0;
+    text-align: right;
+
+
+}
+
+.mainheadline {
+    font-size: 450px;
+    padding-top: 20px;
+    padding-left: 30px;
+
+}
+
+.section02 {
+
+    height: 1000px;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+
+
+}
+
+.section02 .box1 {
+    width: 30px;
+    height: 1000px;
+    background-color: #F9F8F8;
+    position: absolute;
+    left: 0px;
+}
+
+.section02 .box2 {
+    width: 30px;
+    height: 1000px;
+    background-color: #F9F8F8;
+    position: absolute;
+    right: 0px;
+}
+
+.type {
+    font-family: "STHeiti Light";
+    font-weight: 300;
+    font-size: 100px;
+    letter-spacing: 0.25em;
+}
+
+
+
+.banner {
+    overflow: hidden;
+    white-space: nowrap;
+
+}
+
+.banner-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 45s linear infinite;
+
+}
+
+.banner-track span {
+    flex-shrink: 0;
+    padding: 70px 60px 60px 0;
+    font-family: "STHeiti TC Light",
+        "STHeiti Light";
+    font-size: 150px;
+    font-weight: 400;
+    color: black;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.add {
+    padding: 30px 0px 150px 0px;
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    position: relative;
+
+
+
+}
+
+.dot {
+    width: 25px;
+    height: 25px;
+    background-color: black;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 0;
+    left: calc(50% - 12.5px);
+    transition: left 0.8s ease-in-out;
+}
+
+.image2 {
+    width: 400px;
+    height: 500px;
+    background-image: url("images/2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #323232;
+    position: relative;
+    z-index: 1;
+}
+
+.add.show .dot {
+    left: -250px;
+}
+
+.text {
+    width: 60%;
+    max-width: 550px;
+    margin: 0 auto;
+    text-align: justify;
+    padding-bottom: 80px;
+    font-size: 20px;
+    letter-spacing: 0.6px;
+
+}
+
+.section04 {
+    padding: 0px 30px;
+}
+
+.image3 {
+    height: 650px;
+    /* 창문 크기 */
+    background-image: url("images/3.png");
+    background-size: 105% auto;
+    /* 기준이 .image3가 아니라 화면 전체 */
+    background-position: center 25%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    /* 핵심: 사진을 화면에 고정 */
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+
+
+
+
+.content01 {
+    padding-top: 70px;
+    width: 100%;
+    justify-content: space-between;
+    display: flex;
+}
+
+.head {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    width: 302px;
+    position: sticky;
+    top: 70px;
+    align-self: flex-start;
+
+}
+
+
+
+.dot1 {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background-color: black;
+    margin-top: 4px;
+}
+
+.headline {
+    height: 24px;
+    font-weight: 500;
+    font-size: 24px;
+}
+
+
+.mt {
+    width: 60%;
+}
+
+
+
+.mhead {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.t {
+    font-size: 20px;
+    padding-top: 26px;
+}
+
+.image4 {
+    background-color: rgba(0, 0, 0, 0.8);
+    height: 420px;
+    margin-top: 50px;
+    background-image: url("images/4.png");
+    background-size: cover;
+    background-position: center 25%;
+}
+
+.section05 {
+    padding-top: 120px;
+    position: relative;
+}
+
+.content02 {
+    display: flex;
+    padding: 45px 30px;
+    height: 650px;
+}
+
+.content02 .mt .mhead {
+    padding-top: 45px;
+}
+
+
+
+.image5 {
+    width: 100%;
+    height: 1200px;
+    background-size: 110%;
+    background-image: url("images/5.png");
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+
+
+.content02 .mt {
+    padding-left: 40px;
+    width: 981px;
+    height: 600px;
+}
+
+.image6 {
+    width: 300px;
+    height: 360px;
+    background-size: cover;
+    background-image: url("images/6.png");
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+
+
+button {
+
+    display: flex;
+    font-weight: 300;
+    background-color: black;
+    color: #F9F8F8;
+    width: 330px;
+    height: 45px;
+    font-size: 20px;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    bottom: 45px;
+    right: 30px;
+    gap: 30px;
+    box-sizing: border-box;
+    transition: all 0.7s ease-in-out;
+    line-height: 1;
+
+
+}
+
+button:hover {
+    background-color: #F9F8F8;
+    color: black;
+    border: 1px solid black;
+}
+
+
+footer {
+    padding-top: 100px;
+}
+
+.cardset {
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.card {
+    width: 780px;
+    height: 600px;
+    background-color: black;
+    align-items: center;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.dotf {
+    width: 17px;
+    height: 17px;
+    background-color: #F9F8F8;
+    border-radius: 50%;
+    margin-top: 80px;
+
+}
+
+.mhead2 {
+    color: #F9F8F8;
+    width: 430px;
+    font-weight: 700;
+    padding-top: 70px;
+    font-size: 20px;
+}
+
+.t2 {
+    color: #F9F8F8;
+    width: 430px;
+    font-size: 20px;
+    padding-top: 25px;
+    line-height: 30px;
+}
+
+.undermenu {
+    padding: 60px 30px 50px;
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.lt {
+    padding-left: 20px;
+    transform: translateY(3px);
+    font-size: 40px;
+
+}
+
+.lm {
+    display: flex;
+    width: 302px;
+    height: 40px;
+    align-items: center;
+}
+
+.bm {
+    display: flex;
+}
+
+.bmm {
+    width: 302px;
+    font-size: 20px;
+    line-height: 50px;
+}
+
+.bt {
+    padding-left: 40px;
+}
+
+.btn {
+    display: flex;
+    width: 302px;
+    height: 50px;
+    font-size: 20px;
+    font-weight: 300;
+    background-color: black;
+    color: #F9F8F8;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    transition: all 0.7s ease-in-out;
+}
+
+.btn:hover {
+    background-color: #F9F8F8;
+    color: black;
+    border: 1px solid black;
+}
+
+.ct {
+    display: flex;
+    justify-content: space-between;
+}
+
+.ad {
+    width: fit-content;
+}
+
+.bm .bmm .ad {
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.bm .bmm .ad::after {
+    font-weight: 900;
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    /* 글자와 밑줄 사이 간격 */
+    width: 100%;
+    height: 1.5px;
+    /* 밑줄 두께 */
+    background: currentColor;
+    /* 글자색과 같게 */
+    transform: scaleX(0);
+    /* 평소엔 숨김 */
+    transform-origin: left;
+    /* 왼쪽에서 시작 */
+    transition: transform 0.3s ease;
+}
+
+.bm .bmm .ad:hover::after {
+    transform: scaleX(1);
+}
+
+
+
+/* =========================================================
+   반응형 (파일 맨 아래에 붙여 넣기)
+   ========================================================= */
+
+/* ---------- 1620px 이하: 카드 2장이 넘치지 않게 ---------- */
+@media (max-width: 1620px) {
+    .card {
+        width: calc(50% - 15px);
+    }
+}
+
+
+/* =========================================================
+   TABLET (Figma 1023px 기준)
+   ========================================================= */
+@media (max-width: 1024px) {
+
+    /* ---------- header ---------- */
+    header {
+        padding: 0 25px;
+    }
+
+    header nav {
+        right: 25px;
+    }
+
+    /* ---------- section01 ---------- */
+    .subheadline {
+        font-size: 24px;
+        padding: 92px 25px 0 0;
+    }
+
+    .mainheadline {
+        font-size: 30vw;
+        padding-left: 25px;
+    }
+
+    /* ---------- section02 ---------- */
+    .section02 {
+        height: 68.3vw;
+    }
+
+    .section02 .box1,
+    .section02 .box2 {
+        width: 20px;
+    }
+
+    .type {
+        font-size: 6.8vw;
+    }
+
+    /* ---------- section03 ---------- */
+    .add {
+        padding: 30px 0 140px;
+    }
+
+    .image2 {
+        width: 37.2vw;
+        height: 49vw;
+    }
+
+    .dot {
+        width: 23px;
+        height: 23px;
+        left: calc(50% - 11.5px);
+        /* 숨은 위치: 이미지 정중앙 */
+    }
+
+    .add.show .dot {
+        left: -110px;
+        /* 나온 위치 */
+    }
+
+    .text {
+        width: 475px;
+        max-width: calc(100% - 50px);
+    }
+
+    /* ---------- section04 ---------- */
+    .section04 {
+        padding: 0 25px;
+    }
+
+    .image3 {
+        height: 63.5vw;
+        position: relative;
+        background-image: none;
+        /* 배경은 아래 ::before가 대신 그려요 */
+        clip-path: inset(0);
+    }
+
+    .image3::before {
+        content: "";
+        position: fixed;
+        /* 사진을 화면에 고정 */
+        inset: 0;
+        /* 화면 전체 크기 */
+        background-image: url("images/3.png");
+        background-size: cover;
+        background-position: center 25%;
+        background-repeat: no-repeat;
+    }
+
+    .content01 {
+        padding-top: 64px;
+    }
+
+    .content01 .head {
+        width: 191px;
+    }
+
+    .mt {
+        width: 79%;
+    }
+
+    .headline,
+    .mhead {
+        font-size: 20px;
+    }
+
+    .headline {
+        height: 20px;
+    }
+
+    .t {
+        font-size: 16px;
+        padding-top: 16px;
+        line-height: 1.5;
+    }
+
+    .image4 {
+        height: auto;
+        aspect-ratio: 772 / 334;
+        margin-top: 60px;
+    }
+
+    /* ---------- section05 ---------- */
+    .section05 {
+        padding-top: 91px;
+    }
+
+    .image5 {
+        height: 902px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .content02 {
+        height: auto;
+        /* 650px 고정 해제 */
+        padding: 44px 25px 75px;
+        /* 아래 75px = 버튼 자리 (간격 44 + 버튼 높이 31) */
+    }
+
+    .content02 .head {
+        width: 166px;
+    }
+
+    .content02 .mt {
+        width: auto;
+        /* 981px 고정 해제 */
+        flex: 1;
+        /* 남는 폭을 채움 */
+        height: auto;
+        /* 600px 고정 해제 */
+        padding-left: 30px;
+    }
+
+    button {
+        width: 302px;
+        height: 40px;
+        font-size: 16px;
+        bottom: 0;
+        /* 섹션 맨 아래에 붙임 */
+        right: 25px;
+        gap: 10px;
+    }
+
+    .image6 {
+        width: 299px;
+        height: 364px;
+    }
+
+
+
+    /* ---------- footer ---------- */
+    footer {
+        padding-top: 36px;
+    }
+
+    .cardset {
+        padding: 0 25px;
+    }
+
+    .card {
+        width: calc(50% - 27px);
+        height: auto;
+        min-height: 502px;
+        padding-bottom: 40px;
+        box-sizing: border-box;
+    }
+
+    .dotf {
+        margin-top: 40px;
+    }
+
+    .mhead2,
+    .t2 {
+        width: 79%;
+        font-size: 18px;
+        line-height: 27px;
+    }
+
+    .mhead2 {
+        padding-top: 35px;
+    }
+
+    .t2 {
+        padding-top: 20px;
+    }
+
+    /* 로고 + 메뉴는 한 줄, 버튼은 아래에 꽉 차게 */
+    .undermenu {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding: 45px 25px 55px;
+    }
+
+    .bm {
+        display: contents;
+        /* .bmm, .bt가 .undermenu의 직접 자식처럼 동작 */
+    }
+
+    .lm {
+        width: 41%;
+    }
+
+    .lt {
+        font-size: 25px;
+        padding: 0 0 0 15px;
+        transform: translateY(1.3px);
+
+    }
+
+    .bmm {
+        flex: 1;
+        max-width: 302px;
+    }
+
+    .bt {
+        flex-basis: 100%;
+        padding-left: 0;
+        margin-top: 45px;
+    }
+
+    .btn {
+        width: 100%;
+        height: 45px;
+        margin-bottom: 20px;
+        font-size: 18px;
+    }
+
+    .ad {
+        font-size: 16px;
+    }
+
+    .bm .bmm .ad::after {
+
+        bottom: -1px;
+
+        height: 1px;
+
+
+    }
+}
+
+
+/* =========================================================
+   MOBILE (Figma 767px 기준)
+   ========================================================= */
+@media (max-width: 767px) {
+
+    /* ---------- header ---------- */
+    header {
+        padding: 0 20px;
+    }
+
+    .logo {
+        width: 20px;
+        height: 20px;
+    }
+
+    header nav {
+        right: 20px;
+    }
+
+    /* 링크는 숨기고 햄버거 3줄로 대체 */
+    header nav a {
+        display: none;
+    }
+
+    header nav::before {
+        content: "";
+        display: block;
+        width: 20px;
+        height: 20px;
+        background:
+            linear-gradient(#000 0 0) 0 0 / 100% 2px no-repeat,
+            linear-gradient(#000 0 0) 0 50% / 100% 2px no-repeat,
+            linear-gradient(#000 0 0) 0 100% / 100% 2px no-repeat;
+    }
+
+    /* ---------- section01 ---------- */
+    .subheadline {
+        font-size: clamp(10px, 1.83vw, 14px);
+        padding: 110px 20px 0 0;
+    }
+
+    .mainheadline {
+        font-size: 26vw;
+        padding-left: 20px;
+    }
+
+    /* ---------- section02 ---------- */
+    .section02 {
+        height: 91vw;
+    }
+
+    .type {
+        font-size: 4.7vw;
+    }
+
+    /* ---------- section03 ---------- */
+    .banner-track span {
+        font-size: 9.7vw;
+        padding-right: 30px;
+    }
+
+    .add {
+        padding: 30px 0 60px;
+    }
+
+    .image2 {
+        width: 41.8vw;
+        height: 54.9vw;
+    }
+
+    .dot {
+        width: 20px;
+        height: 20px;
+        left: calc(50% - 10px);
+    }
+
+    .add.show .dot {
+        left: -83px;
+    }
+
+    .text {
+        width: calc(100% - 40px);
+        max-width: 375px;
+        padding-bottom: 60px;
+        font-size: 14px;
+        line-height: 1.7;
+        letter-spacing: -0.2px;
+    }
+
+    /* ---------- section04 ---------- */
+    .section04 {
+        padding: 0 20px;
+    }
+
+    .image3 {
+        height: 46.8vw;
+
+    }
+
+    .content01 {
+        flex-direction: column;
+        padding-top: 47px;
+    }
+
+    .content01 .head {
+        position: static;
+        /* 세로로 쌓이므로 sticky 해제 */
+        width: auto;
+        margin-bottom: 21px;
+    }
+
+    .head {
+        gap: 8px;
+    }
+
+    .mt {
+        width: 100%;
+    }
+
+    .dot1 {
+        width: 13px;
+        height: 13px;
+        margin-top: 2px;
+    }
+
+    .headline,
+    .mhead {
+        font-size: 16px;
+    }
+
+    .headline {
+        height: 17px;
+    }
+
+    .t {
+        font-size: 14px;
+        padding-top: 12px;
+        line-height: 1.5;
+    }
+
+    .image4 {
+        aspect-ratio: 727 / 334;
+        margin-top: 47px;
+    }
+
+    /* ---------- section05 ---------- */
+    .section05 {
+        padding-top: 62px;
+
+    }
+
+    .image5 {
+        height: 897px;
+    }
+
+    .content02 {
+        flex-direction: column;
+        height: auto;
+        /* 650px 고정 해제 */
+        padding: 31px 20px 0;
+    }
+
+    .content02 .head {
+        position: static;
+        width: auto;
+        margin-bottom: 30px;
+    }
+
+    .content02 .mt {
+        width: 100%;
+        /* 981px 고정 해제 */
+        height: auto;
+        /* 600px 고정 해제 */
+        padding-left: 0;
+    }
+
+    button {
+        position: static;
+        /* 떠 있지 않고 글 바로 아래에 놓임 */
+        width: calc(100% - 40px);
+
+        margin: 31px 20px 0;
+        /* 위 31px 띄우고, 좌우 20px */
+        font-size: 15px;
+        gap: 20px;
+        height: 40px;
+    }
+
+
+
+    .image6 {
+        width: 279px;
+        max-width: 100%;
+        height: 364px;
+    }
+
+
+
+    /* ---------- footer ---------- */
+    .cardset {
+        flex-direction: column;
+        gap: 21px;
+        padding: 0 20px;
+    }
+
+    .card {
+        width: 100%;
+        min-height: 424px;
+    }
+
+    .dotf {
+        margin-top: 84px;
+    }
+
+    .mhead2,
+    .t2 {
+        width: min(362px, 80%);
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .mhead2 {
+        padding-top: 41px;
+    }
+
+    .t2 {
+        padding-top: 14px;
+    }
+
+    /* 로고 → 메뉴 → 버튼 세로로 쌓기 */
+    .undermenu {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 30px;
+        padding: 64px 20px 29px;
+    }
+
+    .bm {
+        display: block;
+    }
+
+    .lm {
+        width: auto;
+    }
+
+    .lt {
+        font-size: 20px;
+        transform: translateY(1.5px);
+    }
+
+
+
+    .bmm {
+        width: 100%;
+        max-width: none;
+        font-size: 16px;
+        line-height: 41px;
+    }
+
+    .bt {
+        margin-top: 30px;
+    }
+
+    .undermenu .lm .logo {
+        width: 16px;
+        height: 16px;
+    }
+
+    .btn {
+        height: 40px;
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+}
