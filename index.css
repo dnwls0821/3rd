@@ -756,23 +756,30 @@ footer {
 
 
 /* =========================================================
-   반응형 (파일 맨 아래에 붙여 넣기)
+   DESKTOP — 1620px 이하
    ========================================================= */
 
-/* ---------- 1620px 이하: 카드 2장이 넘치지 않게 ---------- */
 @media (max-width: 1620px) {
+
+    .mainheadline {
+        font-size: min(30vw, 450px);
+    }
+
     .card {
         width: calc(50% - 15px);
     }
+
 }
 
 
 /* =========================================================
-   TABLET (Figma 1023px 기준)
+   TABLET — 1024px 이하
    ========================================================= */
+
 @media (max-width: 1024px) {
 
-    /* ---------- header ---------- */
+    /* ---------- HEADER ---------- */
+
     header {
         padding: 0 25px;
     }
@@ -781,7 +788,13 @@ footer {
         right: 25px;
     }
 
-    /* ---------- section01 ---------- */
+    header nav a {
+        font-size: 16px;
+    }
+
+
+    /* ---------- SECTION 01 ---------- */
+
     .subheadline {
         font-size: 24px;
         padding: 92px 25px 0 0;
@@ -792,7 +805,9 @@ footer {
         padding-left: 25px;
     }
 
-    /* ---------- section02 ---------- */
+
+    /* ---------- SECTION 02 ---------- */
+
     .section02 {
         height: 68.3vw;
     }
@@ -800,32 +815,38 @@ footer {
     .section02 .box1,
     .section02 .box2 {
         width: 20px;
+        height: 100%;
     }
 
     .type {
         font-size: 6.8vw;
     }
 
-    /* ---------- section03 ---------- */
+
+    /* ---------- SECTION 03 ---------- */
+
     .add {
+        width: 37.2vw;
+        max-width: 400px;
         padding: 30px 0 140px;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .image2 {
-        width: 37.2vw;
-        height: 49vw;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 372 / 490;
     }
 
     .dot {
         width: 23px;
         height: 23px;
         left: calc(50% - 11.5px);
-        /* 숨은 위치: 이미지 정중앙 */
     }
 
     .add.show .dot {
-        left: -110px;
-        /* 나온 위치 */
+        left: calc(-1 * clamp(65px, 10.7vw, 110px));
     }
 
     .text {
@@ -833,7 +854,9 @@ footer {
         max-width: calc(100% - 50px);
     }
 
-    /* ---------- section04 ---------- */
+
+    /* ---------- SECTION 04 ---------- */
+
     .section04 {
         padding: 0 25px;
     }
@@ -842,32 +865,34 @@ footer {
         height: 63.5vw;
         position: relative;
         background-image: none;
-        /* 배경은 아래 ::before가 대신 그려요 */
         clip-path: inset(0);
     }
 
     .image3::before {
         content: "";
         position: fixed;
-        /* 사진을 화면에 고정 */
         inset: 0;
-        /* 화면 전체 크기 */
         background-image: url("images/3.png");
         background-size: cover;
         background-position: center 25%;
         background-repeat: no-repeat;
+        pointer-events: none;
     }
 
     .content01 {
         padding-top: 64px;
+        gap: 25px;
     }
 
     .content01 .head {
         width: 191px;
+        flex-shrink: 0;
     }
 
-    .mt {
-        width: 79%;
+    .content01 .mt {
+        width: auto;
+        flex: 1;
+        min-width: 0;
     }
 
     .headline,
@@ -886,41 +911,54 @@ footer {
     }
 
     .image4 {
+        width: 100%;
         height: auto;
         aspect-ratio: 772 / 334;
         margin-top: 60px;
+        background-repeat: no-repeat;
     }
 
-    /* ---------- section05 ---------- */
+
+    /* ---------- SECTION 05 ---------- */
+
     .section05 {
         padding-top: 91px;
     }
 
     .image5 {
+        width: 100%;
         height: 902px;
         background-size: cover;
         background-position: center;
+        background-repeat: no-repeat;
     }
 
     .content02 {
         height: auto;
-        /* 650px 고정 해제 */
         padding: 44px 25px 75px;
-        /* 아래 75px = 버튼 자리 (간격 44 + 버튼 높이 31) */
     }
 
     .content02 .head {
         width: 166px;
+        flex-shrink: 0;
     }
 
     .content02 .mt {
         width: auto;
-        /* 981px 고정 해제 */
-        flex: 1;
-        /* 남는 폭을 채움 */
         height: auto;
-        /* 600px 고정 해제 */
+        flex: 1;
+        min-width: 0;
         padding-left: 30px;
+    }
+
+    .image6 {
+        width: 299px;
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 299 / 364;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
     }
 
     button {
@@ -928,31 +966,27 @@ footer {
         height: 40px;
         font-size: 16px;
         bottom: 0;
-        /* 섹션 맨 아래에 붙임 */
         right: 25px;
         gap: 10px;
     }
 
-    .image6 {
-        width: 299px;
-        height: 364px;
-    }
 
+    /* ---------- FOOTER ---------- */
 
-
-    /* ---------- footer ---------- */
     footer {
         padding-top: 36px;
     }
 
     .cardset {
         padding: 0 25px;
+        gap: 54px;
     }
 
     .card {
         width: calc(50% - 27px);
         height: auto;
         min-height: 502px;
+        min-width: 0;
         padding-bottom: 40px;
         box-sizing: border-box;
     }
@@ -976,7 +1010,9 @@ footer {
         padding-top: 20px;
     }
 
-    /* 로고 + 메뉴는 한 줄, 버튼은 아래에 꽉 차게 */
+
+    /* ---------- UNDER MENU ---------- */
+
     .undermenu {
         flex-wrap: wrap;
         justify-content: flex-start;
@@ -985,7 +1021,6 @@ footer {
 
     .bm {
         display: contents;
-        /* .bmm, .bt가 .undermenu의 직접 자식처럼 동작 */
     }
 
     .lm {
@@ -996,7 +1031,6 @@ footer {
         font-size: 25px;
         padding: 0 0 0 15px;
         transform: translateY(1.3px);
-
     }
 
     .bmm {
@@ -1022,22 +1056,21 @@ footer {
     }
 
     .bm .bmm .ad::after {
-
         bottom: -1px;
-
         height: 1px;
-
-
     }
+
 }
 
 
 /* =========================================================
-   MOBILE (Figma 767px 기준)
+   MOBILE — 767px 이하
    ========================================================= */
+
 @media (max-width: 767px) {
 
-    /* ---------- header ---------- */
+    /* ---------- HEADER ---------- */
+
     header {
         padding: 0 20px;
     }
@@ -1051,7 +1084,6 @@ footer {
         right: 20px;
     }
 
-    /* 링크는 숨기고 햄버거 3줄로 대체 */
     header nav a {
         display: none;
     }
@@ -1063,11 +1095,15 @@ footer {
         height: 20px;
         background:
             linear-gradient(#000 0 0) 0 0 / 100% 2px no-repeat,
+
             linear-gradient(#000 0 0) 0 50% / 100% 2px no-repeat,
+
             linear-gradient(#000 0 0) 0 100% / 100% 2px no-repeat;
     }
 
-    /* ---------- section01 ---------- */
+
+    /* ---------- SECTION 01 ---------- */
+
     .subheadline {
         font-size: clamp(10px, 1.83vw, 14px);
         padding: 110px 20px 0 0;
@@ -1078,28 +1114,42 @@ footer {
         padding-left: 20px;
     }
 
-    /* ---------- section02 ---------- */
+
+    /* ---------- SECTION 02 ---------- */
+
     .section02 {
         height: 91vw;
+    }
+
+    .section02 .box1,
+    .section02 .box2 {
+        width: 20px;
+        height: 100%;
     }
 
     .type {
         font-size: 4.7vw;
     }
 
-    /* ---------- section03 ---------- */
+
+    /* ---------- SECTION 03 ---------- */
+
     .banner-track span {
         font-size: 9.7vw;
         padding-right: 30px;
     }
 
     .add {
+        width: 41.8vw;
         padding: 30px 0 60px;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .image2 {
-        width: 41.8vw;
-        height: 54.9vw;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 418 / 549;
     }
 
     .dot {
@@ -1109,7 +1159,7 @@ footer {
     }
 
     .add.show .dot {
-        left: -83px;
+        left: calc(-1 * clamp(36px, 10.8vw, 83px));
     }
 
     .text {
@@ -1121,24 +1171,25 @@ footer {
         letter-spacing: -0.2px;
     }
 
-    /* ---------- section04 ---------- */
+
+    /* ---------- SECTION 04 ---------- */
+
     .section04 {
         padding: 0 20px;
     }
 
     .image3 {
         height: 46.8vw;
-
     }
 
     .content01 {
         flex-direction: column;
         padding-top: 47px;
+        gap: 0;
     }
 
     .content01 .head {
         position: static;
-        /* 세로로 쌓이므로 sticky 해제 */
         width: auto;
         margin-bottom: 21px;
     }
@@ -1147,8 +1198,10 @@ footer {
         gap: 8px;
     }
 
-    .mt {
+    .content01 .mt {
         width: 100%;
+        flex: none;
+        min-width: 0;
     }
 
     .dot1 {
@@ -1173,24 +1226,37 @@ footer {
     }
 
     .image4 {
+        width: 100%;
+        height: auto;
         aspect-ratio: 727 / 334;
         margin-top: 47px;
+        background-size: cover;
+        background-position: center 25%;
     }
 
-    /* ---------- section05 ---------- */
+    .image4::after {
+        background-size: cover;
+        background-position: center 25%;
+    }
+
+
+    /* ---------- SECTION 05 ---------- */
+
     .section05 {
         padding-top: 62px;
-
     }
 
     .image5 {
-        height: 897px;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 767 / 897;
+        background-size: cover;
+        background-position: center;
     }
 
     .content02 {
         flex-direction: column;
         height: auto;
-        /* 650px 고정 해제 */
         padding: 31px 20px 0;
     }
 
@@ -1202,35 +1268,32 @@ footer {
 
     .content02 .mt {
         width: 100%;
-        /* 981px 고정 해제 */
         height: auto;
-        /* 600px 고정 해제 */
         padding-left: 0;
+        flex: none;
     }
-
-    button {
-        position: static;
-        /* 떠 있지 않고 글 바로 아래에 놓임 */
-        width: calc(100% - 40px);
-
-        margin: 31px 20px 0;
-        /* 위 31px 띄우고, 좌우 20px */
-        font-size: 15px;
-        gap: 20px;
-        height: 40px;
-    }
-
-
 
     .image6 {
         width: 279px;
         max-width: 100%;
-        height: 364px;
+        height: auto;
+        aspect-ratio: 279 / 364;
+        background-size: cover;
+        background-position: center;
+    }
+
+    button {
+        position: static;
+        width: calc(100% - 40px);
+        height: 40px;
+        margin: 31px 20px 0;
+        font-size: 15px;
+        gap: 20px;
     }
 
 
+    /* ---------- FOOTER ---------- */
 
-    /* ---------- footer ---------- */
     .cardset {
         flex-direction: column;
         gap: 21px;
@@ -1239,6 +1302,7 @@ footer {
 
     .card {
         width: 100%;
+        height: auto;
         min-height: 424px;
     }
 
@@ -1261,7 +1325,9 @@ footer {
         padding-top: 14px;
     }
 
-    /* 로고 → 메뉴 → 버튼 세로로 쌓기 */
+
+    /* ---------- UNDER MENU ---------- */
+
     .undermenu {
         flex-direction: column;
         flex-wrap: nowrap;
@@ -1281,8 +1347,6 @@ footer {
         font-size: 20px;
         transform: translateY(1.5px);
     }
-
-
 
     .bmm {
         width: 100%;
@@ -1305,4 +1369,72 @@ footer {
         font-size: 16px;
         margin-bottom: 10px;
     }
+
+}
+
+
+/* =========================================================
+   TABLET & MOBILE INTERACTION
+   태블릿 및 모바일 인터랙션 별도 설정
+   ========================================================= */
+
+@media (max-width: 1024px),
+(hover: none) and (pointer: coarse) {
+
+
+    /* ---------- 이미지 호버 효과 해제 ---------- */
+
+    .image2:hover::after,
+    .image4:hover::after,
+    .image6:hover::after {
+        opacity: 0;
+    }
+
+    .image4:hover {
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+
+
+    /* ---------- 클릭 시 이미지 변경 ---------- */
+
+    .image2.is-active::after,
+    .image4.is-active::after,
+    .image6.is-active::after {
+        opacity: 1;
+    }
+
+    .image4.is-active {
+        background-color: rgba(0, 0, 0, 0);
+    }
+
+
+    /* ---------- 버튼 색상 반전 해제 ---------- */
+
+    button:hover,
+    button:active,
+    .btn:hover,
+    .btn:active {
+        background-color: black;
+        color: #F9F8F8;
+        border: none;
+    }
+
+
+    /* ---------- 하단 카드 색상 반전 해제 ---------- */
+
+    .card:hover {
+        background-color: black;
+        border-color: black;
+        color: #F9F8F8;
+    }
+
+    .card:hover .dotf {
+        background-color: #F9F8F8;
+    }
+
+    .card:hover .mhead2,
+    .card:hover .t2 {
+        color: #F9F8F8;
+    }
+
 }

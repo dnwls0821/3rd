@@ -258,6 +258,22 @@
         }, { threshold: 0.5 });
 
         dotObserver.observe(add);
+        const touchLayout = window.matchMedia(
+            "(max-width: 1024px), (hover: none) and (pointer: coarse)"
+        );
+
+        document.querySelectorAll(".image2, .image4, .image6")
+            .forEach((image) => {
+
+                image.addEventListener("click", () => {
+
+                    if (touchLayout.matches) {
+                        image.classList.toggle("is-active");
+                    }
+
+                });
+
+            });
     </script>
 </body>
 
