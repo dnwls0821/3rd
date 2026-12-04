@@ -22,16 +22,21 @@
 </head>
 
 <body>
-    <div class="cursor"></div>
+    <div class="cursor"></div> /* 커스텀 마우스 커서 */
     <script>
         const cursor = document.querySelector(".cursor");
+        /* const는 변경 불가능한 변수를 선언할 때 사용 */
+        /* document는 HTML 문서를 나타냄 */
+        /* querySelector는 요소를 선택할 때 사용 */
         window.addEventListener("mousemove", (e) => {
+            /* 마우스가 움직일 때마다 마우스의 위치를 알아내고 명령을 실행함 */
             cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
         });
     </script>
     <div class="bg-track">
         <div class="bg-sticky"></div>
     </div>
+    /* 뒤에 고정된 이미지 */
 
 
 
@@ -240,32 +245,36 @@
     <script>
         const bar = document.querySelector(".progress-bar");
 
-        function updateProgress() {
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            const ratio = max > 0 ? window.scrollY / max : 0;
-            bar.style.width = ratio * 100 + "%";
+
+        function updateProgress() /*명령어 묶음*/ {
+            const max = document.documentElement.scrollHeight - window.innerHeight; /* 전체 스크롤 높이 */
+            const ratio = max > 0 ? window.scrollY / max : 0; /* 스크롤 비율 계산 */
+            bar.style.width = ratio * 100 + "%"; /* 진행 바 길이 계산 */
         }
 
-        window.addEventListener("scroll", updateProgress, { passive: true });
-        window.addEventListener("resize", updateProgress);
-        updateProgress();
+
+        window.addEventListener("scroll", updateProgress, { passive: true }); /* 스크롤하면 명령어 실행 */
+        window.addEventListener("resize", updateProgress); /* 화면 크기 변경 시 계산 */
+        updateProgress(); /* 화면 재접속 시 계산 */
         const add = document.querySelector(".add");
 
         const dotObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 add.classList.toggle("show", entry.isIntersecting);
+                /* 요소가 화면과 겹치는 상태가 감지되면 HTML에 show라는 클래스가 추가됨
+                그러면 css에 있는 코드 적용됨 */
             });
-        }, { threshold: 0.5 });
+        }, { threshold: 0.7 }); /* 얼마나 겹칠 떄 감지하는지 지금은 0.7 */
 
         dotObserver.observe(add);
         const touchLayout = window.matchMedia(
             "(max-width: 1024px), (hover: none) and (pointer: coarse)"
-        );
+        ); /* 화면이 1024px 이하이거나, 터치스크린일 때 */
 
         document.querySelectorAll(".image2, .image4, .image6")
             .forEach((image) => {
 
-                image.addEventListener("click", () => {
+                image.addEventListener("click", () => {/* 이미지 클릭 시 명령어 실행 */
 
                     if (touchLayout.matches) {
                         image.classList.toggle("is-active");

@@ -9,6 +9,7 @@ button {
 html,
 body {
     scrollbar-width: none;
+    /* 기존 스크롤바 숨기기 */
     overflow-x: clip;
     font-family: "Fira Mono", monospace;
     font-weight: 400;
@@ -30,6 +31,7 @@ body {
     pointer-events: none;
     /* 원이 클릭을 막지 않게 */
     z-index: 9999;
+    /* 가장 앞 */
 }
 
 /* 터치 기기(태블릿, 모바일)에선 숨김 */
@@ -37,19 +39,10 @@ body {
     .cursor {
         display: none;
     }
-
-    html,
-    body,
-    a,
-    button {
-        cursor: auto;
-    }
 }
 
 body {
-
     margin: 0px;
-
     background-color: #F9F8F8;
 }
 
@@ -72,10 +65,13 @@ button {
 
 .bg-sticky {
     position: sticky;
+    /* 섹션 안에서만 sticky */
     top: 0;
     height: 100vh;
     background: url("images/1.png") center top / cover no-repeat;
 }
+
+/* 섹션 안에서만 sticky → 섹션 끝나면 올라감 */
 
 header,
 .section01,
@@ -118,11 +114,11 @@ header nav a::after {
 }
 
 header nav a:hover::after,
+/* 마우스 올리면 밑줄 나타남 */
 .ad:hover::after {
     transform: scaleX(1);
 }
 
-/* 호버 시 펼쳐짐 */
 
 .logo {
     width: 24px;
@@ -137,7 +133,6 @@ header nav {
     gap: 30px;
     position: absolute;
     right: 30px;
-
 }
 
 header {
@@ -147,7 +142,6 @@ header {
     width: 100%;
     box-sizing: border-box;
     z-index: 1000;
-
     display: flex;
     align-items: center;
     height: 70px;
@@ -156,16 +150,11 @@ header {
 
 .progress {
     position: absolute;
-    /* header가 fixed라서 header 기준으로 배치됨 */
     top: 100%;
-    /* 헤더 바로 아래 */
     left: 0;
     width: 100%;
     height: 2px;
-    /* 실린더 두께 */
     background: rgba(0, 0, 0, 0.1);
-
-
 }
 
 .progress-bar {
@@ -176,9 +165,7 @@ header {
 }
 
 .section01 {
-
     overflow: hidden;
-
 }
 
 .subheadline {
@@ -188,7 +175,6 @@ header {
     padding: 200px 0 0 0;
     text-align: right;
     animation: fadeIn 2s ease-in-out 0.7s both;
-
 }
 
 @keyframes fadeIn {
@@ -214,26 +200,32 @@ header {
 
 .mainheadline span {
     display: inline-block;
+    /* 글자 하나하나를 각각의 요소로 */
     animation: fadeIn 1.4s ease-in-out both;
 }
 
 .mainheadline span:nth-child(1) {
+    /* 첫 번째 글자 */
     animation-delay: 0.3s;
 }
 
 .mainheadline span:nth-child(2) {
+    /* 두 번째 글자 */
     animation-delay: 0.6s;
 }
 
 .mainheadline span:nth-child(3) {
+    /* 세 번째 글자 */
     animation-delay: 0.9s;
 }
 
 .mainheadline span:nth-child(4) {
+    /* 네 번째 글자 */
     animation-delay: 1.2s;
 }
 
 .mainheadline span:nth-child(5) {
+    /* 다섯 번째 글자 */
     animation-delay: 1.5s;
 }
 
@@ -257,8 +249,6 @@ header {
     color: white;
     position: relative;
     overflow: hidden;
-
-
 }
 
 .section02 .box1 {
@@ -285,24 +275,25 @@ header {
 }
 
 
-
 .banner {
     overflow: hidden;
     white-space: nowrap;
-
+    /* 글자 줄바꿈 방지 */
 }
 
 .banner-track {
+    /* 배너 움직임 */
     display: flex;
     width: max-content;
+    /* 글자 길이만큼만 공간 늘어남 */
     animation: marquee 45s linear infinite;
-
+    /* 45초 동안 일정한 속도로 무한 반복 */
 }
 
 .banner-track span {
     flex-shrink: 0;
+    /* 공간 부족해도 글자 줄어들지 않게 */
     padding: 70px 60px 60px 0;
-
     font-size: 150px;
     font-weight: 400;
     color: black;
@@ -318,21 +309,19 @@ header {
     }
 }
 
+/*끊김 없어야하기 때문에 50%까지 이동하고 리셋 */
+
 .add {
-    padding: 30px 0px 150px 0px;
-    align-items: center;
-    justify-self: center;
+    padding: 30px 0 150px 0;
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 400px;
-    margin-left: auto;
-    margin-right: auto;
-
-
-
+    margin: 0 auto;
 }
+
+
 
 .dot {
     width: 25px;
@@ -358,6 +347,7 @@ header {
 }
 
 .image2::after {
+    /* 호버했을 때 나타날 이미지 */
     content: "";
     position: absolute;
     inset: 0;
@@ -370,10 +360,12 @@ header {
 }
 
 .image2:hover::after {
+    /* 투명했다가 호버하면 원본으로 */
     opacity: 1;
 }
 
 .add.show .dot {
+    /* show 추가 될 시 왼쪽으로 이동 */
     left: -250px;
 }
 
@@ -394,19 +386,16 @@ header {
 
 .image3 {
     height: 650px;
-    /* 창문 크기 */
+    /* 이미지 보이는 곳 */
     background-image: url("images/3.png");
     background-size: 105% auto;
-    /* 기준이 .image3가 아니라 화면 전체 */
     background-position: center 25%;
     background-repeat: no-repeat;
+    /* 이미지 반복 방지 */
     background-attachment: fixed;
-    /* 핵심: 사진을 화면에 고정 */
+    /* 이미지를 화면에 고정 */
     background-color: rgba(0, 0, 0, 0.8);
 }
-
-
-
 
 
 .content01 {
@@ -424,9 +413,7 @@ header {
     position: sticky;
     top: 70px;
     align-self: flex-start;
-
 }
-
 
 
 .dot1 {
@@ -443,12 +430,9 @@ header {
     font-size: 24px;
 }
 
-
 .mt {
     width: 60%;
 }
-
-
 
 .mhead {
     font-size: 24px;
@@ -506,8 +490,6 @@ header {
     padding-top: 45px;
 }
 
-
-
 .image5 {
     width: 100%;
     height: 1200px;
@@ -515,8 +497,6 @@ header {
     background-image: url("images/5.png");
     background-color: rgba(0, 0, 0, 0.8);
 }
-
-
 
 .content02 .mt {
     padding-left: 40px;
@@ -551,11 +531,7 @@ header {
     opacity: 1;
 }
 
-
-
-
 button {
-
     display: flex;
     font-family: "Noto Sans KR", sans-serif;
     font-weight: 300;
@@ -573,8 +549,6 @@ button {
     box-sizing: border-box;
     transition: all 0.7s ease-in-out;
     line-height: 1;
-
-
 }
 
 button:hover {
@@ -582,7 +556,6 @@ button:hover {
     color: black;
     border: 1px solid black;
 }
-
 
 footer {
     padding-top: 100px;
@@ -603,7 +576,7 @@ footer {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-
+    /* 세로 배치 */
     transition: all 0.7s ease-in-out;
 }
 
@@ -739,8 +712,7 @@ footer {
     /* 글자와 밑줄 사이 간격 */
     width: 100%;
     height: 1.5px;
-    /* 밑줄 두께 */
-    background: currentColor;
+    background: black;
     /* 글자색과 같게 */
     transform: scaleX(0);
     /* 평소엔 숨김 */
@@ -755,26 +727,10 @@ footer {
 
 
 
-/* =========================================================
-   DESKTOP — 1620px 이하
-   ========================================================= */
-
-@media (max-width: 1620px) {
-
-    .mainheadline {
-        font-size: min(30vw, 450px);
-    }
-
-    .card {
-        width: calc(50% - 15px);
-    }
-
-}
 
 
-/* =========================================================
-   TABLET — 1024px 이하
-   ========================================================= */
+
+/* 태블릿 — 1024px 이하 */
 
 @media (max-width: 1024px) {
 
@@ -847,6 +803,7 @@ footer {
 
     .add.show .dot {
         left: calc(-1 * clamp(65px, 10.7vw, 110px));
+        /* calc는 계산식, clamp는 최소 최대값 지정 */
     }
 
     .text {
@@ -866,6 +823,7 @@ footer {
         position: relative;
         background-image: none;
         clip-path: inset(0);
+        /* 마스크 */
     }
 
     .image3::before {
@@ -1373,10 +1331,7 @@ footer {
 }
 
 
-/* =========================================================
-   TABLET & MOBILE INTERACTION
-   태블릿 및 모바일 인터랙션 별도 설정
-   ========================================================= */
+/* 태블릿, 모바일 호버 모션 별도 설정 */
 
 @media (max-width: 1024px),
 (hover: none) and (pointer: coarse) {
