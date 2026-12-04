@@ -10,6 +10,9 @@ html,
 body {
     scrollbar-width: none;
     overflow-x: clip;
+    font-family: "Fira Mono", monospace;
+    font-weight: 400;
+    font-style: normal;
 }
 
 .cursor {
@@ -179,20 +182,69 @@ header {
 }
 
 .subheadline {
-    font-family: "STHeiti Light";
+    font-family: "Noto Sans KR", sans-serif;
     font-weight: 300;
     font-size: 40px;
-    padding: 230px 0 0 0;
+    padding: 200px 0 0 0;
     text-align: right;
-
+    animation: fadeIn 2s ease-in-out 0.7s both;
 
 }
 
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
 .mainheadline {
+    font-family: "Doto", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 900;
+    font-style: normal;
+    font-variation-settings: "ROND" 100;
     font-size: 450px;
     padding-top: 20px;
     padding-left: 30px;
+}
 
+.mainheadline span {
+    display: inline-block;
+    animation: fadeIn 1.4s ease-in-out both;
+}
+
+.mainheadline span:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+.mainheadline span:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.mainheadline span:nth-child(3) {
+    animation-delay: 0.9s;
+}
+
+.mainheadline span:nth-child(4) {
+    animation-delay: 1.2s;
+}
+
+.mainheadline span:nth-child(5) {
+    animation-delay: 1.5s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .section02 {
@@ -226,7 +278,7 @@ header {
 }
 
 .type {
-    font-family: "STHeiti Light";
+    font-family: "Noto Sans KR", sans-serif;
     font-weight: 300;
     font-size: 100px;
     letter-spacing: 0.25em;
@@ -250,8 +302,7 @@ header {
 .banner-track span {
     flex-shrink: 0;
     padding: 70px 60px 60px 0;
-    font-family: "STHeiti TC Light",
-        "STHeiti Light";
+
     font-size: 150px;
     font-weight: 400;
     color: black;
@@ -269,10 +320,15 @@ header {
 
 .add {
     padding: 30px 0px 150px 0px;
-    display: flex;
     align-items: center;
     justify-self: center;
     position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 400px;
+    margin-left: auto;
+    margin-right: auto;
 
 
 
@@ -301,6 +357,22 @@ header {
     z-index: 1;
 }
 
+.image2::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("images/2-1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.image2:hover::after {
+    opacity: 1;
+}
+
 .add.show .dot {
     left: -250px;
 }
@@ -309,7 +381,7 @@ header {
     width: 60%;
     max-width: 550px;
     margin: 0 auto;
-    text-align: justify;
+    text-align: left;
     padding-bottom: 80px;
     font-size: 20px;
     letter-spacing: 0.6px;
@@ -380,7 +452,7 @@ header {
 
 .mhead {
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .t {
@@ -389,12 +461,34 @@ header {
 }
 
 .image4 {
-    background-color: rgba(0, 0, 0, 0.8);
     height: 420px;
     margin-top: 50px;
     background-image: url("images/4.png");
+    background-color: rgba(0, 0, 0, 0.8);
     background-size: cover;
     background-position: center 25%;
+    position: relative;
+    transition: background-color 0.5s ease-in-out;
+}
+
+.image4::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("images/4-1.jpeg");
+    background-size: cover;
+    background-position: center 25%;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.image4:hover::after {
+    opacity: 1;
+}
+
+.image4:hover {
+    background-color: rgba(0, 0, 0, 0);
 }
 
 .section05 {
@@ -436,13 +530,34 @@ header {
     background-size: cover;
     background-image: url("images/6.png");
     background-color: rgba(0, 0, 0, 0.8);
+    background-position: center;
+    position: relative;
+    overflow: hidden;
 }
+
+.image6::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("images/6-1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.image6:hover::after {
+    opacity: 1;
+}
+
 
 
 
 button {
 
     display: flex;
+    font-family: "Noto Sans KR", sans-serif;
     font-weight: 300;
     background-color: black;
     color: #F9F8F8;
@@ -481,12 +596,21 @@ footer {
 
 .card {
     width: 780px;
-    height: 600px;
+    height: 680px;
     background-color: black;
     align-items: center;
-
+    border: 1px solid black;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
+
+    transition: all 0.7s ease-in-out;
+}
+
+.card:hover {
+    background-color: #F9F8F8;
+    border-color: black;
+    color: black;
 }
 
 .dotf {
@@ -495,15 +619,18 @@ footer {
     background-color: #F9F8F8;
     border-radius: 50%;
     margin-top: 80px;
+    transition: background-color 0.7s ease-in-out;
 
 }
 
 .mhead2 {
+    font-family: "Noto Sans KR", sans-serif;
     color: #F9F8F8;
     width: 430px;
-    font-weight: 700;
+    font-weight: 500;
     padding-top: 70px;
     font-size: 20px;
+    transition: color 0.7s ease-in-out;
 }
 
 .t2 {
@@ -512,6 +639,16 @@ footer {
     font-size: 20px;
     padding-top: 25px;
     line-height: 30px;
+    transition: color 0.7s ease-in-out;
+}
+
+.card:hover .dotf {
+    background-color: black;
+}
+
+.card:hover .mhead2,
+.card:hover .t2 {
+    color: black;
 }
 
 .undermenu {
@@ -522,10 +659,16 @@ footer {
 }
 
 .lt {
+    font-family: "Doto", sans-serif;
+    font-weight: 900;
     padding-left: 20px;
     transform: translateY(3px);
     font-size: 40px;
 
+}
+
+.undermenu .lm .logo {
+    margin-top: 5px;
 }
 
 .lm {
@@ -550,6 +693,7 @@ footer {
 }
 
 .btn {
+    font-family: "Noto Sans KR", sans-serif;
     display: flex;
     width: 302px;
     height: 50px;
@@ -703,7 +847,7 @@ footer {
     }
 
     .image3::before {
-        content: "dd";
+        content: "";
         position: fixed;
         /* 사진을 화면에 고정 */
         inset: 0;
