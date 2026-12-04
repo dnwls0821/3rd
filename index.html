@@ -251,11 +251,11 @@
             const ratio = max > 0 ? window.scrollY / max : 0; /* 스크롤 비율 계산 */
             bar.style.width = ratio * 100 + "%"; /* 진행 바 길이 계산 */
         }
-
-
         window.addEventListener("scroll", updateProgress, { passive: true }); /* 스크롤하면 명령어 실행 */
         window.addEventListener("resize", updateProgress); /* 화면 크기 변경 시 계산 */
         updateProgress(); /* 화면 재접속 시 계산 */
+
+
         const add = document.querySelector(".add");
 
         const dotObserver = new IntersectionObserver((entries) => {
