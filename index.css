@@ -613,7 +613,7 @@ footer {
     color: black;
 }
 
-.dotf {
+.dot2 {
     width: 17px;
     height: 17px;
     background-color: #F9F8F8;
@@ -642,7 +642,7 @@ footer {
     transition: color 0.7s ease-in-out;
 }
 
-.card:hover .dotf {
+.card:hover .dot2 {
     background-color: black;
 }
 
@@ -678,11 +678,11 @@ footer {
     align-items: center;
 }
 
-.bm {
+.linkmenu {
     display: flex;
 }
 
-.bmm {
+.link {
     width: 302px;
     font-size: 20px;
     line-height: 50px;
@@ -723,14 +723,14 @@ footer {
     width: fit-content;
 }
 
-.bm .bmm .ad {
+.linkmenu .link .ad {
     position: relative;
     text-decoration: none;
     color: inherit;
     cursor: pointer;
 }
 
-.bm .bmm .ad::after {
+.linkmenu .link .ad::after {
     font-weight: 900;
     content: "";
     position: absolute;
@@ -749,7 +749,7 @@ footer {
     transition: transform 0.3s ease;
 }
 
-.bm .bmm .ad:hover::after {
+.linkmenu .link .ad:hover::after {
     transform: scaleX(1);
 }
 
@@ -991,7 +991,7 @@ footer {
         box-sizing: border-box;
     }
 
-    .dotf {
+    .dot2 {
         margin-top: 40px;
     }
 
@@ -1019,7 +1019,7 @@ footer {
         padding: 45px 25px 55px;
     }
 
-    .bm {
+    .linkmenu {
         display: contents;
     }
 
@@ -1033,7 +1033,7 @@ footer {
         transform: translateY(1.3px);
     }
 
-    .bmm {
+    .link {
         flex: 1;
         max-width: 302px;
     }
@@ -1055,7 +1055,7 @@ footer {
         font-size: 16px;
     }
 
-    .bm .bmm .ad::after {
+    .linkmenu .link .ad::after {
         bottom: -1px;
         height: 1px;
     }
@@ -1306,7 +1306,7 @@ footer {
         min-height: 424px;
     }
 
-    .dotf {
+    .dot2 {
         margin-top: 84px;
     }
 
@@ -1335,7 +1335,7 @@ footer {
         padding: 64px 20px 29px;
     }
 
-    .bm {
+    .linkmenu {
         display: block;
     }
 
@@ -1348,7 +1348,7 @@ footer {
         transform: translateY(1.5px);
     }
 
-    .bmm {
+    .link {
         width: 100%;
         max-width: none;
         font-size: 16px;
@@ -1428,7 +1428,7 @@ footer {
         color: #F9F8F8;
     }
 
-    .card:hover .dotf {
+    .card:hover .dot2 {
         background-color: #F9F8F8;
     }
 
